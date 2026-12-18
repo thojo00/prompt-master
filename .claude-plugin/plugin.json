@@ -1,0 +1,28 @@
+{
+  "name": "prompt-master",
+  "version": "0.1.0",
+  "description": "Rewrites a rough prompt into a clearer, more precise one before you send it: a Prompt Master button above the prompt box, and /pm.",
+  "author": {
+    "name": "thojo00"
+  },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "model": {
+      "type": "string",
+      "title": "Rewrite model",
+      "description": "The model that rewrites your prompt. haiku is fastest, opus the most careful.",
+      "options": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "default": "sonnet"
+    },
+    "useContext": {
+      "type": "boolean",
+      "title": "Use recent conversation",
+      "description": "Let the rewrite read the last few messages, so it can spell out what \"it\" or \"that bug\" refers to.",
+      "default": true
+    }
+  }
+}
