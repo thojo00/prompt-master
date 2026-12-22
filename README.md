@@ -89,3 +89,7 @@ claude plugin validate .
 ```bash
 claude plugin test .
 ```
+
+## License
+
+[MIT](LICENSE)
