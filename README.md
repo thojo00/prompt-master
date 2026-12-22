@@ -14,23 +14,56 @@ The rewrite keeps your intent and every concrete detail (paths, names, code, num
 
 ## Install
 
-At the prompt of a terminal session:
+You need [Claude Code](https://code.claude.com/docs/en/overview), signed in. The mod has been run on versions 2.1.341 and 2.1.352; if you are on an older one, run `claude update` first.
 
-```
-/plugin install prompt-master --marketplace thojo00/prompt-master
-```
+### Terminal (macOS, Windows, Linux)
 
-From a shell:
+Run this in any shell. It installs the mod for your user, so it is active in every project:
 
 ```bash
 claude plugin install prompt-master --marketplace thojo00/prompt-master
 ```
 
-In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `thojo00/prompt-master`, then Add plugin.
+Then start a new `claude` session.
 
-Answer `y` to add the marketplace, then pick a scope (user is the default).
+Already in a session? Type this at the prompt instead, answer `y` to add the marketplace, and press Enter to accept the user scope:
 
-This repository is private: installing works only for people who can read it on GitHub and whose machine already holds a git credential for github.com (an SSH key, or `gh auth login` then `gh auth setup-git`).
+```
+/plugin install prompt-master --marketplace thojo00/prompt-master
+```
+
+### Desktop app
+
+1. Click **+** next to the prompt box, then **Plugins**.
+2. Choose **Add marketplace** and enter `thojo00/prompt-master`.
+3. Choose **Add plugin** for prompt-master.
+4. Start a new session.
+
+### Check that it works
+
+Type a rough prompt such as `why is build failing` and press **✦ Prompt Master** above the prompt box, or run:
+
+```
+/pm why is build failing
+```
+
+If it says "The model could not be reached", your sign-in has probably expired: run `/login` and try again.
+
+### Update
+
+```bash
+claude plugin marketplace update prompt-master
+```
+
+```bash
+claude plugin update prompt-master@prompt-master
+```
+
+### Uninstall
+
+```bash
+claude plugin uninstall prompt-master@prompt-master
+```
 
 ## Settings
 
@@ -39,7 +72,13 @@ This repository is private: installing works only for people who can read it on 
 | Rewrite model | `sonnet` | The model that rewrites your prompt: `haiku` is fastest, `opus` the most careful. |
 | Use recent conversation | on | Lets the rewrite read the last six messages, so it can spell out what "it" or "that bug" refers to. |
 
-Each rewrite is one small model call billed to your session.
+Change them in a session with:
+
+```
+/plugin configure prompt-master@prompt-master
+```
+
+Each rewrite is one small model call on your own Claude Code account and counts towards your usage. Your rough prompt, and the recent messages when that setting is on, go to the model through Claude Code; the mod sends nothing anywhere else.
 
 ## Develop
 
