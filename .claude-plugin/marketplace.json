@@ -1,5 +1,16 @@
 {
   "name": "prompt-master",
-  "owner": { "name": "thojo00" },
-  "plugins": [{ "name": "prompt-master", "source": "./" }]
+  "owner": {
+    "name": "thojo00"
+  },
+  "plugins": [
+    {
+      "name": "prompt-master",
+      "source": "./plugins/prompt-master"
+    },
+    {
+      "name": "catch-up",
+      "source": "./plugins/catch-up"
+    }
+  ]
 }

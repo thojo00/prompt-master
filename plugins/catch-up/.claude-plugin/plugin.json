@@ -1,0 +1,23 @@
+{
+  "name": "catch-up",
+  "version": "0.1.0",
+  "description": "A Catch Up button above the prompt box, and /catch-up: a quick overview of what has happened in this chat, what is missing, and what waits for you.",
+  "author": {
+    "name": "thojo00"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "model": {
+      "type": "string",
+      "title": "Overview model",
+      "description": "The model that writes the overview. If it does not answer, another model is tried once.",
+      "options": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "default": "sonnet"
+    }
+  }
+}
