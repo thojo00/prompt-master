@@ -1,6 +1,6 @@
 {
   "name": "prompt-master",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rewrites a rough prompt into a clearer, more precise one before you send it: a Prompt Master button above the prompt box, and /pm.",
   "author": {
     "name": "thojo00"
@@ -11,7 +11,7 @@
     "model": {
       "type": "string",
       "title": "Rewrite model",
-      "description": "The model that rewrites your prompt. haiku is fastest, opus the most careful.",
+      "description": "The model that rewrites your prompt. opus is the most careful; haiku and sonnet take about the same time. If it does not answer, another model is tried once.",
       "options": [
         "haiku",
         "sonnet",
